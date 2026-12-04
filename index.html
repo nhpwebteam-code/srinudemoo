@@ -325,28 +325,29 @@
     </div>
   </footer>
 
-  <!-- Editorial Lightbox Modal -->
+  <!-- Editorial Story Overlay Modal -->
   <div id="editorial-lightbox" class="editorial-modal" role="dialog" aria-modal="true" aria-labelledby="lb-title">
     <div class="modal-card">
       <button type="button" class="modal-close" aria-label="Close gallery viewer">&times;</button>
-      <div class="lightbox-body">
-        <div class="lightbox-img-wrap">
-          <img id="lb-img" src="" alt="" class="photo-bw" />
+      <div class="story-hero-modal">
+        <img id="lb-img" src="" alt="" class="story-hero-bg" />
+        <div class="story-hero-scrim" aria-hidden="true"></div>
+        <div class="story-hero-brand">
+          Srinu Sunkara
+          <span>Photography</span>
         </div>
-        <div class="lightbox-info">
-          <span id="lb-eyebrow" class="eyebrow"></span>
+        <div class="story-hero-content">
           <h2 id="lb-title"></h2>
-          <p id="lb-desc"></p>
-          <div class="lightbox-details">
-            <div><strong>Location:</strong> <span id="lb-venue"></span></div>
-            <div><strong>Medium:</strong> <span id="lb-film"></span></div>
-          </div>
-          <a id="lb-book-link" href="contact.html" class="btn btn--dark">Inquire About This Style</a>
-          <div class="lightbox-nav">
-            <button type="button" id="lb-prev" class="btn btn--outline">&larr; Prev</button>
-            <button type="button" id="lb-next" class="btn btn--outline">Next &rarr;</button>
+          <p id="lb-eyebrow" class="story-hero-subtitle"></p>
+          <div class="story-hero-prose">
+            <p id="lb-desc"></p>
+            <p id="lb-story-2"></p>
           </div>
         </div>
+      </div>
+      <div class="story-gallery-grid">
+        <img id="lb-extra-1" src="" alt="Editorial gallery frame" />
+        <img id="lb-extra-2" src="" alt="Editorial gallery frame" />
       </div>
     </div>
   </div>

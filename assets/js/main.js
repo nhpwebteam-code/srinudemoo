@@ -211,7 +211,7 @@
     if (catParam) applyPortfolioFilter(catParam.toLowerCase());
   }
 
-  /* Shared Editorial Lightbox (works on Home Strip & Portfolio) */
+  /* Shared Editorial Story Overlay Lightbox (works on Home Strip & Portfolio) */
   const lightboxModal = document.getElementById('editorial-lightbox');
   const lightboxTriggers = Array.from(document.querySelectorAll('[data-lightbox]'));
 
@@ -220,38 +220,42 @@
     const lbEyebrow = lightboxModal.querySelector('#lb-eyebrow');
     const lbTitle = lightboxModal.querySelector('#lb-title');
     const lbDesc = lightboxModal.querySelector('#lb-desc');
-    const lbVenue = lightboxModal.querySelector('#lb-venue');
-    const lbFilm = lightboxModal.querySelector('#lb-film');
-    const lbBookLink = lightboxModal.querySelector('#lb-book-link');
-    const lbPrev = lightboxModal.querySelector('#lb-prev');
-    const lbNext = lightboxModal.querySelector('#lb-next');
+    const lbStory2 = lightboxModal.querySelector('#lb-story-2');
+    const lbExtra1 = lightboxModal.querySelector('#lb-extra-1');
+    const lbExtra2 = lightboxModal.querySelector('#lb-extra-2');
     const lbClose = lightboxModal.querySelector('.modal-close');
 
-    let currentList = lightboxTriggers;
-    let currentIndex = 0;
-
-    const showLightboxItem = (idx) => {
-      const el = currentList[idx];
+    const showLightboxItem = (el) => {
       if (!el) return;
       lbImg.src = el.dataset.img || el.querySelector('img')?.src || '';
       lbImg.alt = el.dataset.title || 'Srinu Sunkara Fine Art Photograph';
-      lbEyebrow.textContent = el.dataset.categoryLabel || 'Fine Art Story';
-      lbTitle.textContent = el.dataset.title || '';
-      lbDesc.textContent = el.dataset.desc || '';
-      if (lbVenue) lbVenue.textContent = el.dataset.venue || 'New York Studio Archive';
-      if (lbFilm) lbFilm.textContent = el.dataset.film || '35mm & Medium Format Kodak Portra 400';
-      if (lbBookLink) {
-        const service = el.dataset.service || 'Weddings';
-        lbBookLink.href = `contact.html?service=${encodeURIComponent(service)}`;
+      if (lbEyebrow) {
+        lbEyebrow.textContent =
+          el.dataset.categoryLabel || 'CREATED FOR COUPLES WHO WANT MORE THAN DOCUMENTATION.';
+      }
+      if (lbTitle) lbTitle.textContent = el.dataset.title || '';
+      if (lbDesc) lbDesc.textContent = el.dataset.desc || '';
+      if (lbStory2) {
+        lbStory2.textContent =
+          el.dataset.story2 ||
+          'While our documentary approach captures the day as it naturally unfolds, these quiet editorial moments allow us to create something more cinematic, expressive, and timeless alongside it.';
+      }
+      if (lbExtra1) {
+        lbExtra1.src = el.dataset.extra1 || 'assets/images/gallery-2.jpg';
+        lbExtra1.alt = `${el.dataset.title || 'Gallery'} detail frame one`;
+      }
+      if (lbExtra2) {
+        lbExtra2.src = el.dataset.extra2 || 'assets/images/gallery-3.jpg';
+        lbExtra2.alt = `${el.dataset.title || 'Gallery'} detail frame two`;
       }
     };
 
     const openModal = (trigger) => {
-      currentList = lightboxTriggers.filter((t) => !t.classList.contains('is-hidden'));
-      currentIndex = Math.max(0, currentList.indexOf(trigger));
-      showLightboxItem(currentIndex);
+      showLightboxItem(trigger);
       lightboxModal.classList.add('is-open');
       document.body.style.overflow = 'hidden';
+      const card = lightboxModal.querySelector('.modal-card');
+      if (card) card.scrollTop = 0;
     };
 
     const closeModal = () => {
@@ -266,29 +270,12 @@
       });
     });
 
-    if (lbPrev) {
-      lbPrev.addEventListener('click', () => {
-        currentIndex = (currentIndex - 1 + currentList.length) % currentList.length;
-        showLightboxItem(currentIndex);
-      });
-    }
-
-    if (lbNext) {
-      lbNext.addEventListener('click', () => {
-        currentIndex = (currentIndex + 1) % currentList.length;
-        showLightboxItem(currentIndex);
-      });
-    }
-
     if (lbClose) lbClose.addEventListener('click', closeModal);
     lightboxModal.addEventListener('click', (e) => {
       if (e.target === lightboxModal) closeModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (!lightboxModal.classList.contains('is-open')) return;
-      if (e.key === 'Escape') closeModal();
-      if (e.key === 'ArrowLeft' && lbPrev) lbPrev.click();
-      if (e.key === 'ArrowRight' && lbNext) lbNext.click();
+      if (e.key === 'Escape' && lightboxModal.classList.contains('is-open')) closeModal();
     });
   }
 
