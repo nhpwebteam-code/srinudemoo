@@ -214,6 +214,8 @@
   <div id="editorial-lightbox" class="editorial-modal" role="dialog" aria-modal="true" aria-labelledby="lb-title">
     <div class="modal-card">
       <button type="button" class="modal-close" aria-label="Close gallery viewer">&times;</button>
+
+      <!-- Full-Bleed Story Hero -->
       <div class="story-hero-modal">
         <img id="lb-img" src="" alt="" class="story-hero-bg" />
         <div class="story-hero-scrim" aria-hidden="true"></div>
@@ -229,6 +231,192 @@
             <p id="lb-story-2"></p>
           </div>
         </div>
+        <button type="button" id="story-scroll-cue" class="story-scroll-cue">
+          <span>Scroll to Explore Gallery</span>
+          <span aria-hidden="true">&darr;</span>
+        </button>
+      </div>
+
+      <!-- Scrollable Story Experience (Pure-White Editorial Palette) -->
+      <div class="story-body-wrapper">
+        <!-- 1. Asymmetric 3-Column Masonry Gallery -->
+        <section class="story-masonry-section" aria-label="Story Photo Gallery">
+          <div class="story-masonry-container">
+            <div id="story-masonry-grid" class="story-masonry-grid"></div>
+          </div>
+        </section>
+
+        <!-- 2. Couple Reflection Split -->
+        <section class="story-testimonial-section" aria-label="Couple Reflections">
+          <div class="container story-testimonial-grid">
+            <div class="story-testimonial-copy">
+              <blockquote id="story-quote-heading" class="story-quote-heading"></blockquote>
+              <div id="story-quote-body" class="story-quote-body"></div>
+              <p id="story-quote-couple" class="story-quote-couple"></p>
+              <div class="story-quote-nav" aria-label="Testimonial Navigation">
+                <button type="button" id="story-quote-prev" class="story-arrow-btn" aria-label="Previous couple reflection">&larr;</button>
+                <span id="story-quote-counter" class="story-quote-counter">1 / 3</span>
+                <button type="button" id="story-quote-next" class="story-arrow-btn" aria-label="Next couple reflection">&rarr;</button>
+              </div>
+            </div>
+            <div class="story-testimonial-media">
+              <img id="story-quote-img" src="" alt="" class="photo-bw" />
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Overlapping Discovery Split ("We Think You'll Like These Too") -->
+        <section class="story-discover-section" aria-label="Explore More From The Studio">
+          <div class="story-discover-stage">
+            <div class="story-discover-photo">
+              <img id="story-discover-img" src="assets/images/gallery-3.jpg" alt="Editorial wedding celebration detail" class="photo-bw" />
+              <div class="story-discover-photo-scrim" aria-hidden="true"></div>
+              <p class="story-discover-photo-caption">We Think<br />You&rsquo;ll Like<br />These Too</p>
+            </div>
+            <div class="story-discover-panel">
+              <a href="services.html#weddings" class="story-discover-link">
+                <span class="story-discover-title">Weddings</span>
+                <span class="story-discover-sub">Full-Day Celebrations &amp; Multi-Day Weekends</span>
+              </a>
+              <a href="services.html#elopements" class="story-discover-link">
+                <span class="story-discover-title">Elopements</span>
+                <span class="story-discover-sub">Intimate Coastal &amp; Destination Vows</span>
+              </a>
+              <a href="blog.html" class="story-discover-link">
+                <span class="story-discover-title">The Journal</span>
+                <span class="story-discover-sub">35mm Film Notes, Timelines &amp; Real Stories</span>
+              </a>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4. Consultation & Interactive Calendar Slot Picker -->
+        <section class="story-consult-section" aria-label="Schedule a Studio Consultation">
+          <div class="container story-consult-grid">
+            <aside class="story-consult-info">
+              <div class="story-consult-kicker">
+                <span>YOUR 30 MIN CALL INCLUDES:</span>
+                <span class="story-consult-kicker-line" aria-hidden="true"></span>
+              </div>
+
+              <ul class="story-consult-features">
+                <li>
+                  <span class="story-consult-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.6.5 1 1.3 1.1 2.3h5.8c.1-1 .5-1.8 1.1-2.3A7 7 0 0 0 12 2z"/></svg>
+                  </span>
+                  <span>Creative suggestions for your wedding vision</span>
+                </li>
+                <li>
+                  <span class="story-consult-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                  </span>
+                  <span>Photography collection recommendations</span>
+                </li>
+                <li>
+                  <span class="story-consult-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                  </span>
+                  <span>Timeline &amp; natural lighting guidance</span>
+                </li>
+                <li>
+                  <span class="story-consult-icon" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  </span>
+                  <span>Answers to all your wedding &amp; film questions</span>
+                </li>
+              </ul>
+
+              <div class="story-consult-tip-box">
+                <span class="story-consult-tip-icon" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.1 5.9L20 10l-5.9 2.1L12 18l-2.1-5.9L4 10l5.9-2.1L12 2z"/></svg>
+                </span>
+                <p>
+                  Before booking your consultation, we recommend exploring our
+                  <a href="services.html">Services &amp; Packages</a> and
+                  <a href="about.html">Studio Craft</a> pages for collections, pricing, FAQs, and our approach.
+                </p>
+              </div>
+
+              <div class="story-consult-contact-rows">
+                <div class="story-consult-contact-row">
+                  <span class="story-consult-row-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                  </span>
+                  <div>
+                    <small>If your inquiry is time-sensitive, reach us directly on</small>
+                    <a href="tel:2124951902" class="story-consult-phone">212-495-1902</a>
+                  </div>
+                </div>
+
+                <div class="story-consult-contact-row">
+                  <span class="story-consult-row-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>
+                  </span>
+                  <a href="mailto:hello@srinusunkara.com">hello@srinusunkara.com</a>
+                </div>
+
+                <div class="story-consult-contact-row">
+                  <span class="story-consult-row-icon" aria-hidden="true">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-6-5.3-6-10a6 6 0 1 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+                  </span>
+                  <span>114 Mercer Street, Suite 4B, New York, NY 10012</span>
+                </div>
+              </div>
+            </aside>
+
+            <div class="story-consult-scheduler">
+              <div class="story-consult-eyebrow-rule">
+                <span aria-hidden="true"></span>
+                <span class="eyebrow">LET&rsquo;S BEGIN</span>
+                <span aria-hidden="true"></span>
+              </div>
+              <h2>Let&rsquo;s Begin With<br />a <em>Conversation</em></h2>
+              <p class="story-consult-intro">
+                <span class="story-quote-mark" aria-hidden="true">&ldquo;</span>
+                <span>We&rsquo;d love to hear from you! Share a few details about what you have in mind, and we&rsquo;ll be in touch soon to help bring it to life. If you&rsquo;d rather talk, give us a call at <a href="tel:2124951902">212-495-1902</a>.</span>
+              </p>
+
+              <div class="story-scheduler-widget">
+                <div class="story-calendar-pane">
+                  <div class="story-calendar-header">
+                    <div class="story-cal-title-wrap">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+                      <span id="story-cal-month" class="story-cal-month">December 2026</span>
+                    </div>
+                    <div class="story-cal-arrows">
+                      <button type="button" id="story-cal-prev" class="story-cal-nav-btn" aria-label="Previous month">&larr;</button>
+                      <button type="button" id="story-cal-next" class="story-cal-nav-btn" aria-label="Next month">&rarr;</button>
+                    </div>
+                  </div>
+                  <div class="story-cal-weekdays" aria-hidden="true">
+                    <span>SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span>SAT</span>
+                  </div>
+                  <div id="story-cal-days" class="story-cal-days" role="grid" aria-label="Select Consultation Date"></div>
+                </div>
+
+                <div class="story-slots-pane">
+                  <div id="story-selected-day" class="story-selected-day">Sunday, December 13</div>
+                  <div class="story-timezone">(GMT-05:00) Eastern Time &mdash; New York</div>
+                  <div class="story-period-label">PM</div>
+                  <div id="story-time-slots" class="story-time-slots"></div>
+                  <div class="story-scheduler-footer">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+                    <span>Need a different time?</span>
+                    <a href="contact.html">Submit a request &rarr;</a>
+                  </div>
+                </div>
+              </div>
+
+              <div id="story-slot-confirm" class="story-slot-confirm" aria-live="polite">
+                <div class="story-slot-confirm-copy">
+                  <span class="eyebrow">SELECTED WEDDING CONSULTATION</span>
+                  <strong id="story-slot-confirm-text"></strong>
+                </div>
+                <a id="story-slot-book-link" href="contact.html" class="btn btn--dark">Continue to Reserve &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
     </div>
   </div>

@@ -1369,6 +1369,746 @@ button {
   margin-top: 1.35rem;
 }
 
+.story-scroll-cue {
+  position: relative;
+  z-index: 2;
+  margin-top: clamp(2rem, 4.5vh, 3.25rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-sans);
+  font-size: 0.6rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.4);
+  padding-bottom: 0.35rem;
+  transition: color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.story-scroll-cue:hover {
+  color: var(--surface-white);
+  border-color: var(--surface-white);
+  transform: translateY(2px);
+}
+
+/* Scrollable Story Body — Pure White & Charcoal Editorial */
+.story-body-wrapper {
+  background-color: var(--surface-white);
+  color: var(--ink-charcoal);
+}
+
+/* 1. Asymmetric 3-Column Editorial Masonry Gallery */
+.story-masonry-section {
+  padding: clamp(3.5rem, 6.5vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  background-color: var(--surface-white);
+}
+
+.story-masonry-container {
+  max-width: 1260px;
+  margin-inline: auto;
+}
+
+.story-masonry-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 2vw, 1.75rem);
+  align-items: start;
+}
+
+.story-masonry-col {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+.story-masonry-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: #f6f6f4;
+}
+
+.story-masonry-frame--tall {
+  aspect-ratio: 3 / 4.15;
+}
+
+.story-masonry-frame--portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.story-masonry-frame--square {
+  aspect-ratio: 1 / 1;
+}
+
+.story-masonry-frame--landscape {
+  aspect-ratio: 4 / 3;
+}
+
+.story-masonry-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s var(--transition-ease);
+}
+
+.story-masonry-frame:hover img {
+  transform: scale(1.03);
+}
+
+.story-frame-mark {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.8rem;
+  text-align: right;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  line-height: 1.05;
+  color: rgba(255, 255, 255, 0.84);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+
+.story-frame-mark span {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: 0.42rem;
+  letter-spacing: 0.28em;
+  margin-top: 0.15rem;
+}
+
+/* 2. Couple Reflection Split */
+.story-testimonial-section {
+  padding: clamp(4rem, 7vw, 6.5rem) 0;
+  background-color: var(--surface-white);
+  border-top: 1px solid var(--rule-hairline);
+}
+
+.story-testimonial-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2.5rem, 6vw, 5.5rem);
+  align-items: center;
+}
+
+.story-testimonial-copy {
+  text-align: center;
+  max-width: 48ch;
+  margin-inline: auto;
+}
+
+.story-quote-heading {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.55rem, 2.5vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ink-charcoal);
+  margin-bottom: 1.75rem;
+}
+
+.story-quote-body p {
+  font-size: 0.84rem;
+  font-weight: 300;
+  line-height: 1.85;
+  color: var(--ink-muted);
+}
+
+.story-quote-body p + p {
+  margin-top: 1rem;
+}
+
+.story-quote-couple {
+  margin-top: 1.75rem;
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--ink-charcoal);
+}
+
+.story-quote-nav {
+  margin-top: 1.5rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.story-quote-counter {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  color: var(--ink-muted);
+  min-width: 3rem;
+}
+
+.story-arrow-btn {
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+  color: var(--ink-charcoal);
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.story-arrow-btn:hover {
+  border-color: var(--rule-hairline);
+  transform: translateY(-1px);
+}
+
+.story-testimonial-media {
+  overflow: hidden;
+  border: 1px solid var(--rule-hairline);
+  padding: 10px;
+  background-color: var(--surface-white);
+}
+
+.story-testimonial-media img {
+  width: 100%;
+  aspect-ratio: 3 / 3.9;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* 3. Overlapping Discovery Split ("We Think You'll Like These Too") */
+.story-discover-section {
+  padding: clamp(3rem, 6vw, 5.5rem) clamp(1.25rem, 4vw, 3.5rem);
+  background-color: var(--surface-white);
+  border-top: 1px solid var(--rule-hairline);
+}
+
+.story-discover-stage {
+  max-width: 1120px;
+  margin-inline: auto;
+  display: grid;
+  grid-template-columns: 1.05fr 0.15fr 1fr;
+  align-items: center;
+}
+
+.story-discover-photo {
+  grid-column: 1 / 3;
+  grid-row: 1;
+  position: relative;
+  z-index: 2;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  box-shadow: 0 18px 40px rgba(21, 21, 19, 0.14);
+}
+
+.story-discover-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.story-discover-photo-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(21, 21, 19, 0.45), rgba(21, 21, 19, 0.2));
+}
+
+.story-discover-photo-caption {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1.3;
+  color: var(--surface-white);
+  padding: 1.5rem;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.4);
+}
+
+.story-discover-panel {
+  grid-column: 2 / 4;
+  grid-row: 1;
+  background-color: var(--ink-charcoal);
+  color: var(--surface-white);
+  padding: clamp(3rem, 5.5vw, 4.75rem) clamp(2rem, 5vw, 4rem) clamp(3rem, 5.5vw, 4.75rem) clamp(3.5rem, 8vw, 7rem);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2.35rem;
+  min-height: 410px;
+}
+
+.story-discover-link {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.story-discover-link:hover {
+  opacity: 0.82;
+  transform: translateY(-2px);
+}
+
+.story-discover-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 2vw, 1.55rem);
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--surface-white);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.65);
+  padding-bottom: 0.25rem;
+}
+
+.story-discover-sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 0.92rem;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+/* 4. Consultation & Interactive Calendar Slot Picker */
+.story-consult-section {
+  padding: clamp(4.25rem, 7vw, 6.5rem) 0;
+  background-color: var(--surface-white);
+  border-top: 1px solid var(--rule-hairline);
+}
+
+.story-consult-grid {
+  display: grid;
+  grid-template-columns: 0.68fr 1.32fr;
+  gap: clamp(2.5rem, 5vw, 4.75rem);
+  align-items: start;
+}
+
+.story-consult-kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--ink-charcoal);
+  margin-bottom: 1.5rem;
+}
+
+.story-consult-kicker-line {
+  flex: 1;
+  height: 1px;
+  background-color: var(--rule-hairline);
+}
+
+.story-consult-features {
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.story-consult-features li {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-charcoal);
+}
+
+.story-consult-icon {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #f6f6f4;
+  border: 1px solid var(--rule-hairline);
+  border-radius: 9px;
+  color: var(--ink-charcoal);
+}
+
+.story-consult-tip-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  background-color: #f6f6f4;
+  border: 1px solid var(--rule-hairline);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  margin-bottom: 1.65rem;
+}
+
+.story-consult-tip-icon {
+  color: var(--ink-charcoal);
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.story-consult-tip-box p {
+  font-size: 0.78rem;
+  line-height: 1.68;
+  color: var(--ink-muted);
+}
+
+.story-consult-tip-box a {
+  color: var(--ink-charcoal);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.story-consult-contact-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.story-consult-contact-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--rule-hairline);
+  font-size: 0.8rem;
+  color: var(--ink-charcoal);
+}
+
+.story-consult-contact-row:last-child {
+  border-bottom: none;
+}
+
+.story-consult-row-icon {
+  color: var(--ink-charcoal);
+  margin-top: 0.15rem;
+  flex-shrink: 0;
+}
+
+.story-consult-contact-row small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+  margin-bottom: 0.25rem;
+}
+
+.story-consult-phone {
+  font-size: 0.92rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--ink-charcoal);
+}
+
+.story-consult-contact-row a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.story-consult-eyebrow-rule {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.85rem;
+}
+
+.story-consult-eyebrow-rule span:not(.eyebrow) {
+  flex: 1;
+  height: 1px;
+  background-color: var(--rule-hairline);
+}
+
+.story-consult-scheduler h2 {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 3.8vw, 3.1rem);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: var(--ink-charcoal);
+  line-height: 1.08;
+  margin-bottom: 1.15rem;
+}
+
+.story-consult-scheduler h2 em {
+  font-style: italic;
+}
+
+.story-consult-intro {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.85rem;
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.02rem;
+  line-height: 1.6;
+  color: var(--ink-muted);
+  margin-bottom: 2rem;
+  max-width: 58ch;
+}
+
+.story-quote-mark {
+  font-family: Georgia, serif;
+  font-style: normal;
+  font-size: 2.35rem;
+  line-height: 0.8;
+  color: var(--ink-charcoal);
+  margin-top: 0.15rem;
+}
+
+.story-consult-intro a {
+  color: var(--ink-charcoal);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.story-scheduler-widget {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  background-color: var(--surface-white);
+  border: 1px solid var(--rule-hairline);
+  border-radius: 18px;
+  box-shadow: 0 18px 48px rgba(34, 34, 32, 0.08);
+  overflow: hidden;
+  align-items: stretch;
+}
+
+.story-calendar-pane {
+  padding: clamp(1.5rem, 2.8vw, 2.25rem);
+}
+
+.story-slots-pane {
+  padding: clamp(1.5rem, 2.8vw, 2.25rem);
+  background-color: var(--surface-white);
+  border-left: 1px solid var(--rule-hairline);
+  display: flex;
+  flex-direction: column;
+}
+
+.story-calendar-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+}
+
+.story-cal-title-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--ink-charcoal);
+}
+
+.story-cal-month {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-charcoal);
+}
+
+.story-cal-arrows {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.story-cal-nav-btn {
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  color: var(--ink-charcoal);
+  font-size: 1.05rem;
+  line-height: 1;
+  transition: background-color 0.2s ease;
+}
+
+.story-cal-nav-btn:hover {
+  background-color: #f3f3f1;
+}
+
+.story-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 0.625rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+  margin-bottom: 0.75rem;
+}
+
+.story-cal-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 0.45rem;
+}
+
+.story-cal-day {
+  position: relative;
+  height: 42px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.82rem;
+  color: var(--ink-charcoal);
+  border-radius: 10px;
+  transition: background-color 0.2s ease, transform 0.18s ease;
+}
+
+.story-cal-day:hover:not(:disabled):not(.is-selected) {
+  background-color: #f4f4f2;
+}
+
+.story-cal-day:disabled {
+  color: var(--ink-subtle);
+  opacity: 0.38;
+  cursor: default;
+}
+
+/* Wedding Heart Selection Badge */
+.story-cal-day.is-selected {
+  color: #ffffff;
+  font-weight: 600;
+  background: transparent;
+}
+
+.story-cal-heart {
+  position: relative;
+  width: 38px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.story-cal-heart svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  filter: drop-shadow(0 4px 10px rgba(185, 28, 28, 0.22));
+}
+
+.story-cal-heart span {
+  position: relative;
+  z-index: 2;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #b91c1c;
+  line-height: 1;
+  transform: translateY(-1px);
+}
+
+.story-selected-day {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 500;
+  color: var(--ink-charcoal);
+  margin-bottom: 0.25rem;
+}
+
+.story-timezone {
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-bottom: 1.35rem;
+}
+
+.story-period-label {
+  font-size: 0.65rem;
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  color: var(--ink-charcoal);
+  margin-bottom: 0.75rem;
+}
+
+.story-time-slots {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.65rem;
+}
+
+.story-time-btn {
+  padding: 0.72rem 0.75rem;
+  font-size: 0.74rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  border: 1px solid var(--rule-hairline);
+  border-radius: 10px;
+  color: var(--ink-charcoal);
+  background-color: var(--surface-white);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.18s ease;
+  min-height: 44px;
+}
+
+.story-time-btn:hover {
+  border-color: var(--ink-charcoal);
+  transform: translateY(-1px);
+}
+
+.story-time-btn.is-selected {
+  background-color: var(--ink-deep);
+  border-color: var(--ink-deep);
+  color: var(--surface-white);
+  font-weight: 500;
+}
+
+.story-scheduler-footer {
+  margin-top: auto;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule-hairline);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+  font-size: 0.74rem;
+  color: var(--ink-muted);
+}
+
+.story-scheduler-footer a {
+  color: var(--ink-charcoal);
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.story-slot-confirm {
+  display: none;
+  margin-top: 1.25rem;
+  padding: 1.15rem 1.5rem;
+  border: 1px solid var(--ink-charcoal);
+  border-radius: 14px;
+  background-color: #fafaf8;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  flex-wrap: wrap;
+}
+
+.story-slot-confirm.is-visible {
+  display: flex;
+  animation: fadeIn 0.25s ease;
+}
+
+.story-slot-confirm-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.story-slot-confirm-copy strong {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 1.15rem;
+  font-weight: 400;
+  color: var(--ink-charcoal);
+}
+
 /* ==========================================================================
    SERVICES PAGE
    ========================================================================== */
@@ -1921,8 +2661,36 @@ button {
   .about-split,
   .service-detail-row,
   .featured-post,
-  .contact-grid {
+  .contact-grid,
+  .story-testimonial-grid,
+  .story-consult-grid,
+  .story-scheduler-widget {
     grid-template-columns: 1fr;
+  }
+  .story-slots-pane {
+    border-left: none;
+    border-top: 1px solid var(--rule-hairline);
+  }
+  .story-masonry-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .story-masonry-col:last-child {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .story-discover-stage {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .story-discover-photo,
+  .story-discover-panel {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .story-discover-panel {
+    padding: 3rem 2rem;
+    min-height: auto;
   }
   .service-detail-row:nth-child(even) .service-detail-media {
     order: 0;
@@ -1965,8 +2733,13 @@ button {
   .portfolio-grid,
   .tier-grid,
   .blog-grid,
-  .form-grid {
+  .form-grid,
+  .story-masonry-grid {
     grid-template-columns: 1fr;
+  }
+  .story-masonry-col:last-child {
+    grid-column: auto;
+    display: flex;
   }
   .service-col {
     border-right: none;

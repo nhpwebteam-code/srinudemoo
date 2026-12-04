@@ -216,12 +216,309 @@
   const lightboxTriggers = Array.from(document.querySelectorAll('[data-lightbox]'));
 
   if (lightboxModal && lightboxTriggers.length) {
+    const modalCard = lightboxModal.querySelector('.modal-card');
     const lbImg = lightboxModal.querySelector('#lb-img');
     const lbEyebrow = lightboxModal.querySelector('#lb-eyebrow');
     const lbTitle = lightboxModal.querySelector('#lb-title');
     const lbDesc = lightboxModal.querySelector('#lb-desc');
     const lbStory2 = lightboxModal.querySelector('#lb-story-2');
     const lbClose = lightboxModal.querySelector('.modal-close');
+    const scrollCue = lightboxModal.querySelector('#story-scroll-cue');
+    const masonryGrid = lightboxModal.querySelector('#story-masonry-grid');
+    const discoverImg = lightboxModal.querySelector('#story-discover-img');
+
+    const studioGalleryPool = [
+      { src: 'assets/images/gallery-1.jpg', alt: 'Couple beneath classical limestone columns' },
+      { src: 'assets/images/gallery-2.jpg', alt: 'Bride walking through sunlit coastal meadow' },
+      { src: 'assets/images/strip-1.jpg', alt: 'Intertwined hands beside bridal bouquet' },
+      { src: 'assets/images/hero-portrait.jpg', alt: 'Bridal portrait in cathedral lace veil' },
+      { src: 'assets/images/love-notes-bg.jpg', alt: 'Couple striding hand in hand past stone wall' },
+      { src: 'assets/images/strip-2.jpg', alt: 'Luminous wedding portrait in golden afternoon light' },
+      { src: 'assets/images/strip-3.jpg', alt: 'Couple embracing beside sunlit loft curtains' },
+      { src: 'assets/images/gallery-3.jpg', alt: 'Editorial study of draped silk and garden roses' },
+      { src: 'assets/images/strip-4.jpg', alt: 'Couple laughing together on garden linen' },
+      { src: 'assets/images/about-portrait.jpg', alt: 'Editorial bridal portrait on coastal cliffs' },
+      { src: 'assets/images/hero-wide.jpg', alt: 'Coastal elopement couple beside ocean bluff' },
+    ];
+
+    const columnRatios = [
+      ['tall', 'portrait', 'landscape'],
+      ['tall', 'square', 'tall'],
+      ['landscape', 'portrait', 'portrait'],
+    ];
+
+    const buildMasonryGallery = (el) => {
+      if (!masonryGrid) return;
+      const primary = el.dataset.img || el.querySelector('img')?.getAttribute('src') || '';
+      const extra1 = el.dataset.extra1 || '';
+      const extra2 = el.dataset.extra2 || '';
+      const preferred = [primary, extra1, extra2].filter(Boolean);
+
+      const ordered = [];
+      const seen = new Set();
+      preferred.forEach((src) => {
+        if (!seen.has(src)) {
+          seen.add(src);
+          const match = studioGalleryPool.find((p) => p.src === src);
+          ordered.push(match || { src, alt: el.dataset.title || 'Srinu Sunkara Photograph' });
+        }
+      });
+      studioGalleryPool.forEach((item) => {
+        if (!seen.has(item.src) && ordered.length < 9) {
+          seen.add(item.src);
+          ordered.push(item);
+        }
+      });
+
+      masonryGrid.innerHTML = '';
+      for (let colIdx = 0; colIdx < 3; colIdx++) {
+        const col = document.createElement('div');
+        col.className = 'story-masonry-col';
+
+        for (let rowIdx = 0; rowIdx < 3; rowIdx++) {
+          const item = ordered[colIdx * 3 + rowIdx];
+          if (!item) continue;
+          const ratio = columnRatios[colIdx][rowIdx];
+          const fig = document.createElement('figure');
+          fig.className = `story-masonry-frame story-masonry-frame--${ratio}`;
+
+          const img = document.createElement('img');
+          img.src = item.src;
+          img.alt = item.alt;
+          img.className = 'photo-bw';
+          img.loading = 'lazy';
+          fig.appendChild(img);
+
+          if ((colIdx === 0 && rowIdx === 1) || (colIdx === 2 && rowIdx === 1)) {
+            const mark = document.createElement('div');
+            mark.className = 'story-frame-mark';
+            mark.setAttribute('aria-hidden', 'true');
+            mark.innerHTML = 'Srinu Sunkara<span>Photography</span>';
+            fig.appendChild(mark);
+          }
+
+          col.appendChild(fig);
+        }
+        masonryGrid.appendChild(col);
+      }
+
+      if (discoverImg) {
+        discoverImg.src = extra2 || extra1 || 'assets/images/gallery-3.jpg';
+      }
+    };
+
+    const storyReflections = [
+      {
+        quote: '“We’ll probably look back at these for years and still find moments we had forgotten about”',
+        paragraphs: [
+          'Choosing Srinu Sunkara Photography for our celebration was one of those decisions we are endlessly grateful for.',
+          'They captured not just the landmark moments, but all the quiet glances and in-between laughter we didn’t even notice on the day. Opening our 35mm film gallery felt like reliving the entire weekend all over again.',
+          'Every photograph feels honest, luminous, and effortlessly true to us—never overly posed, and delivered right on schedule.',
+        ],
+        couple: 'CLAIRE & JULIAN  —  HUDSON VALLEY',
+        img: 'assets/images/hero-portrait.jpg',
+      },
+      {
+        quote: '“Every single frame feels like a museum print—warm, unhurried, and completely alive”',
+        paragraphs: [
+          'We wanted editorial artistry without losing the genuine warmth of our family and guests.',
+          'From scouting sunset light along the cliffs to guiding us gently through portraits in just twenty minutes, Srinu made us feel completely at ease in front of the lens.',
+        ],
+        couple: 'ELENA & MARCUS  —  BIG SUR',
+        img: 'assets/images/about-portrait.jpg',
+      },
+      {
+        quote: '“Opening our linen heirloom album felt like stepping back into golden hour on Lake Como”',
+        paragraphs: [
+          'From our very first studio consultation to holding our finished archival prints, the care and restraint of the entire experience was unmatched.',
+          'These are the photographs our children and grandchildren will hold onto decades from now.',
+        ],
+        couple: 'SOPHIE & DANIEL  —  LAKE COMO',
+        img: 'assets/images/gallery-1.jpg',
+      },
+    ];
+
+    const quoteHeadingEl = lightboxModal.querySelector('#story-quote-heading');
+    const quoteBodyEl = lightboxModal.querySelector('#story-quote-body');
+    const quoteCoupleEl = lightboxModal.querySelector('#story-quote-couple');
+    const quoteImgEl = lightboxModal.querySelector('#story-quote-img');
+    const quoteCounterEl = lightboxModal.querySelector('#story-quote-counter');
+    const quotePrevBtn = lightboxModal.querySelector('#story-quote-prev');
+    const quoteNextBtn = lightboxModal.querySelector('#story-quote-next');
+    let reflectionIdx = 0;
+
+    const renderReflection = () => {
+      const ref = storyReflections[reflectionIdx];
+      if (!ref) return;
+      if (quoteHeadingEl) quoteHeadingEl.textContent = ref.quote;
+      if (quoteBodyEl) quoteBodyEl.innerHTML = ref.paragraphs.map((p) => `<p>${p}</p>`).join('');
+      if (quoteCoupleEl) quoteCoupleEl.textContent = ref.couple;
+      if (quoteImgEl) {
+        quoteImgEl.src = ref.img;
+        quoteImgEl.alt = ref.couple;
+      }
+      if (quoteCounterEl) quoteCounterEl.textContent = `${reflectionIdx + 1} / ${storyReflections.length}`;
+    };
+
+    if (quotePrevBtn) {
+      quotePrevBtn.addEventListener('click', () => {
+        reflectionIdx = (reflectionIdx - 1 + storyReflections.length) % storyReflections.length;
+        renderReflection();
+      });
+    }
+    if (quoteNextBtn) {
+      quoteNextBtn.addEventListener('click', () => {
+        reflectionIdx = (reflectionIdx + 1) % storyReflections.length;
+        renderReflection();
+      });
+    }
+    renderReflection();
+
+    /* Interactive Consultation Calendar & Time Slot Picker */
+    const calMonthEl = lightboxModal.querySelector('#story-cal-month');
+    const calDaysEl = lightboxModal.querySelector('#story-cal-days');
+    const calPrevBtn = lightboxModal.querySelector('#story-cal-prev');
+    const calNextBtn = lightboxModal.querySelector('#story-cal-next');
+    const selectedDayEl = lightboxModal.querySelector('#story-selected-day');
+    const slotsWrapEl = lightboxModal.querySelector('#story-time-slots');
+    const confirmBarEl = lightboxModal.querySelector('#story-slot-confirm');
+    const confirmTextEl = lightboxModal.querySelector('#story-slot-confirm-text');
+    const confirmLinkEl = lightboxModal.querySelector('#story-slot-book-link');
+
+    let activeServiceName = 'Weddings';
+    let viewYear = 2026;
+    let viewMonth = 11; // 0-indexed: 11 = December
+    let selectedDate = new Date(2026, 11, 13);
+    let selectedTime = '';
+    const minDate = new Date(2026, 11, 4);
+    const timeOptions = ['02:00 PM', '02:30 PM', '03:00 PM', '03:30 PM', '04:00 PM', '04:30 PM', '05:00 PM'];
+
+    const formatFullDay = (d) =>
+      d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+    const formatISODate = (d) => {
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${d.getFullYear()}-${m}-${day}`;
+    };
+
+    const updateSlotConfirmation = () => {
+      if (!confirmBarEl || !confirmTextEl || !confirmLinkEl) return;
+      if (!selectedTime) {
+        confirmBarEl.classList.remove('is-visible');
+        return;
+      }
+      const label = `${formatFullDay(selectedDate)}, ${selectedDate.getFullYear()} at ${selectedTime} EST`;
+      confirmTextEl.textContent = label;
+      const note = `Requesting a 30-minute studio consultation on ${label}.`;
+      confirmLinkEl.href = `contact.html?service=${encodeURIComponent(activeServiceName)}&date=${encodeURIComponent(formatISODate(selectedDate))}&notes=${encodeURIComponent(note)}`;
+      confirmBarEl.classList.add('is-visible');
+    };
+
+    const renderTimeSlots = () => {
+      if (!slotsWrapEl) return;
+      if (selectedDayEl) selectedDayEl.textContent = formatFullDay(selectedDate);
+      slotsWrapEl.innerHTML = '';
+      timeOptions.forEach((time) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'story-time-btn' + (selectedTime === time ? ' is-selected' : '');
+        btn.textContent = time;
+        btn.addEventListener('click', () => {
+          selectedTime = time;
+          renderTimeSlots();
+          updateSlotConfirmation();
+        });
+        slotsWrapEl.appendChild(btn);
+      });
+    };
+
+    const renderCalendar = () => {
+      if (!calDaysEl || !calMonthEl) return;
+      const monthDate = new Date(viewYear, viewMonth, 1);
+      calMonthEl.textContent = monthDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      calDaysEl.innerHTML = '';
+
+      const firstWeekday = monthDate.getDay();
+      const prevMonthDays = new Date(viewYear, viewMonth, 0).getDate();
+      const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+
+      for (let i = firstWeekday - 1; i >= 0; i--) {
+        const pad = document.createElement('button');
+        pad.type = 'button';
+        pad.className = 'story-cal-day';
+        pad.disabled = true;
+        pad.textContent = String(prevMonthDays - i);
+        calDaysEl.appendChild(pad);
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const dateObj = new Date(viewYear, viewMonth, day);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'story-cal-day';
+
+        const isPast = dateObj < minDate;
+        const isSelected =
+          dateObj.getFullYear() === selectedDate.getFullYear() &&
+          dateObj.getMonth() === selectedDate.getMonth() &&
+          dateObj.getDate() === selectedDate.getDate();
+
+        if (isPast) btn.disabled = true;
+        if (isSelected) {
+          btn.classList.add('is-selected');
+          btn.innerHTML =
+            '<span class="story-cal-heart">' +
+            '<svg viewBox="0 0 36 34" aria-hidden="true">' +
+            '<path d="M18 31.2C18 31.2 3.2 21.6 3.2 11.4C3.2 6.8 6.8 3.2 11.3 3.2C14.1 3.2 16.5 4.7 18 6.9C19.5 4.7 21.9 3.2 24.7 3.2C29.2 3.2 32.8 6.8 32.8 11.4C32.8 21.6 18 31.2 18 31.2Z" fill="#fff1f2" stroke="#c82333" stroke-width="1.8" stroke-linejoin="round"/>' +
+            '</svg>' +
+            `<span>${day}</span>` +
+            '</span>';
+        } else {
+          btn.textContent = String(day);
+        }
+
+        btn.addEventListener('click', () => {
+          selectedDate = dateObj;
+          renderCalendar();
+          renderTimeSlots();
+          updateSlotConfirmation();
+        });
+        calDaysEl.appendChild(btn);
+      }
+    };
+
+    if (calPrevBtn) {
+      calPrevBtn.addEventListener('click', () => {
+        if (viewYear === 2026 && viewMonth === 11) return;
+        viewMonth -= 1;
+        if (viewMonth < 0) {
+          viewMonth = 11;
+          viewYear -= 1;
+        }
+        renderCalendar();
+      });
+    }
+    if (calNextBtn) {
+      calNextBtn.addEventListener('click', () => {
+        viewMonth += 1;
+        if (viewMonth > 11) {
+          viewMonth = 0;
+          viewYear += 1;
+        }
+        renderCalendar();
+      });
+    }
+    renderCalendar();
+    renderTimeSlots();
+
+    if (scrollCue && modalCard) {
+      scrollCue.addEventListener('click', () => {
+        const bodyWrap = lightboxModal.querySelector('.story-body-wrapper');
+        if (bodyWrap) {
+          modalCard.scrollTo({ top: bodyWrap.offsetTop, behavior: 'smooth' });
+        }
+      });
+    }
 
     const showLightboxItem = (el) => {
       if (!el) return;
@@ -238,14 +535,18 @@
           el.dataset.story2 ||
           'While our documentary approach captures the day as it naturally unfolds, these quiet editorial moments allow us to create something more cinematic, expressive, and timeless alongside it.';
       }
+      activeServiceName = el.dataset.service || el.dataset.category || 'Weddings';
+      buildMasonryGallery(el);
+      selectedTime = '';
+      updateSlotConfirmation();
+      renderTimeSlots();
     };
 
     const openModal = (trigger) => {
       showLightboxItem(trigger);
       lightboxModal.classList.add('is-open');
       document.body.style.overflow = 'hidden';
-      const card = lightboxModal.querySelector('.modal-card');
-      if (card) card.scrollTop = 0;
+      if (modalCard) modalCard.scrollTop = 0;
     };
 
     const closeModal = () => {
@@ -389,9 +690,13 @@
     const params = new URLSearchParams(window.location.search);
     const serviceParam = params.get('service');
     const packageParam = params.get('package');
+    const dateParam = params.get('date');
+    const notesParam = params.get('notes');
 
     const serviceSelect = document.getElementById('field-service');
     const packageSelect = document.getElementById('field-package');
+    const dateInput = document.getElementById('field-date');
+    const messageInput = document.getElementById('field-message');
 
     if (serviceParam && serviceSelect) {
       Array.from(serviceSelect.options).forEach((opt) => {
@@ -408,6 +713,9 @@
         }
       });
     }
+
+    if (dateParam && dateInput) dateInput.value = dateParam;
+    if (notesParam && messageInput && !messageInput.value) messageInput.value = notesParam;
 
     const successPanel = document.getElementById('inquiry-success');
     const summaryText = document.getElementById('inquiry-summary-text');
