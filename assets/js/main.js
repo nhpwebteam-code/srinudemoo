@@ -221,8 +221,6 @@
     const lbTitle = lightboxModal.querySelector('#lb-title');
     const lbDesc = lightboxModal.querySelector('#lb-desc');
     const lbStory2 = lightboxModal.querySelector('#lb-story-2');
-    const lbExtra1 = lightboxModal.querySelector('#lb-extra-1');
-    const lbExtra2 = lightboxModal.querySelector('#lb-extra-2');
     const lbClose = lightboxModal.querySelector('.modal-close');
 
     const showLightboxItem = (el) => {
@@ -239,14 +237,6 @@
         lbStory2.textContent =
           el.dataset.story2 ||
           'While our documentary approach captures the day as it naturally unfolds, these quiet editorial moments allow us to create something more cinematic, expressive, and timeless alongside it.';
-      }
-      if (lbExtra1) {
-        lbExtra1.src = el.dataset.extra1 || 'assets/images/gallery-2.jpg';
-        lbExtra1.alt = `${el.dataset.title || 'Gallery'} detail frame one`;
-      }
-      if (lbExtra2) {
-        lbExtra2.src = el.dataset.extra2 || 'assets/images/gallery-3.jpg';
-        lbExtra2.alt = `${el.dataset.title || 'Gallery'} detail frame two`;
       }
     };
 
